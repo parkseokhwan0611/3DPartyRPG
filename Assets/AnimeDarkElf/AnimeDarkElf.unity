@@ -131,6 +131,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 153112917201161806, guid: 0fc81e528b790d34cb4ded36e6dbb410,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1875101880183920838, guid: 0fc81e528b790d34cb4ded36e6dbb410,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351747142640631529, guid: 0fc81e528b790d34cb4ded36e6dbb410,
         type: 3}
       propertyPath: m_Controller
@@ -190,6 +200,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181473466857043909, guid: 0fc81e528b790d34cb4ded36e6dbb410,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -386,6 +401,79 @@ Transform:
   - {fileID: 170171481}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1001 &1118111220
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5934335899978892629, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_Name
+      value: AnimeDarkElf LongHair
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.404208
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5964127
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.8005648
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451121732478790410, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8048024689470459614, guid: fcb519cbb09be774786354eac40a4cec,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 0181442cecbb78f468575a05e937603d, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fcb519cbb09be774786354eac40a4cec, type: 3}
 --- !u!1001 &1453777432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -504,35 +592,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be76e5f14cfee674cb30b491fb72b09b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boost: 3.5
-  positionLerpTime: 0.2
-  mouseSensitivity: 60
-  mouseSensitivityCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.5
-      inSlope: 0
-      outSlope: 5
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 2.5
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  rotationLerpTime: 0.01
-  invertY: 0
 --- !u!20 &1687258584
 Camera:
   m_ObjectHideFlags: 0
@@ -930,3 +989,4 @@ SceneRoots:
   - {fileID: 1939791502}
   - {fileID: 1453777432}
   - {fileID: 165188613}
+  - {fileID: 1118111220}
