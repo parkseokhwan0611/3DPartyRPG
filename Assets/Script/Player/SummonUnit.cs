@@ -991,7 +991,7 @@ public class SummonUnit : MonoBehaviour, IDamageable
         if (go == null) return;
 
         Vector3 pos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(60f, 0f, 0f));
+        DamageTextPlacer.Place(go.transform, pos);
         go.GetComponent<DamageText>()?.Setup(damage, color, showMinus: true, isCrit: isCrit);
     }
 
@@ -1002,7 +1002,7 @@ public class SummonUnit : MonoBehaviour, IDamageable
         if (go == null) return;
 
         Vector3 pos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(60f, 0f, 0f));
+        DamageTextPlacer.Place(go.transform, pos);
         go.GetComponent<HealText>()?.Setup(amount, healTextColor, isCrit);
     }
 

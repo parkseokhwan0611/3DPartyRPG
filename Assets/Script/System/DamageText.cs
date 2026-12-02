@@ -9,6 +9,8 @@ public class DamageText : MonoBehaviour
 
     [Header("# 치명타 아이콘 (선택 — 비워두면 표시 안 함)")]
     [SerializeField] SpriteRenderer critIcon;
+    [Tooltip("치명타 아이콘과 숫자 왼쪽 끝 사이 간격 (텍스트 로컬 단위)")]
+    [SerializeField] float critIconGap = 0.1f;
 
     private TextMeshPro text;
     private Color alpha;
@@ -46,6 +48,7 @@ public class DamageText : MonoBehaviour
         if (critIcon != null)
         {
             critIcon.gameObject.SetActive(isCrit);
+            if (isCrit) PlaceCritIcon();
             critIconAlpha   = critIcon.color;
             critIconAlpha.a = 1f;
             critIcon.color  = critIconAlpha;
@@ -71,6 +74,16 @@ public class DamageText : MonoBehaviour
             critIconAlpha.a = Mathf.Lerp(critIconAlpha.a, 0, Time.deltaTime * alphaSpeed);
             critIcon.color  = critIconAlpha;
         }
+    }
+
+    // 숫자 왼쪽 끝 바로 옆에 아이콘을 붙임 (자릿수가 달라져도 간격 유지)
+    void PlaceCritIcon()
+    {
+        text.ForceMeshUpdate();
+        Bounds tb = text.textBounds;
+        var t = critIcon.transform;
+        float halfWidth = critIcon.sprite != null ? critIcon.sprite.bounds.extents.x * t.localScale.x : 0f;
+        t.localPosition = new Vector3(tb.min.x - critIconGap - halfWidth, tb.center.y, t.localPosition.z);
     }
 
     private void Release()

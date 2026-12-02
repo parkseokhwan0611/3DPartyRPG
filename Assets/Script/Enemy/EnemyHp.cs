@@ -181,13 +181,8 @@ public class EnemyHp : MonoBehaviour, IDamageable
             return;
         }
 
-        float randomX = Random.Range(-0.4f, 0.4f);
         Vector3 spawnPos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        spawnPos += new Vector3(randomX, 0f, 0f);
-
-        //Vector3 spawnPos      = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        textObj.transform.position = spawnPos;
-        textObj.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
+        DamageTextPlacer.Place(textObj.transform, spawnPos);
 
         DamageText dt = textObj.GetComponent<DamageText>();
         if (dt != null) dt.Setup(damage, color, isCrit: isCrit); // 색상 전달

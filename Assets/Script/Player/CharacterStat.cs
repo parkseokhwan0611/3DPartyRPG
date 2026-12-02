@@ -356,8 +356,7 @@ public partial class CharacterStat : MonoBehaviour, IDamageable
         if (go == null) return;
 
         Vector3 spawnPos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        go.transform.position = spawnPos;
-        go.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
+        DamageTextPlacer.Place(go.transform, spawnPos);
 
         go.GetComponent<HealText>()?.Setup(amount, healTextColor, isCrit);
     }
@@ -394,16 +393,14 @@ public partial class CharacterStat : MonoBehaviour, IDamageable
         if (go == null) return;
 
         Vector3 spawnPos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        go.transform.position = spawnPos;
-        go.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
+        DamageTextPlacer.Place(go.transform, spawnPos);
 
         go.GetComponent<HealText>()?.Setup(amount, manaTextColor);
     }
 
     private void SpawnDamageText(float damage, Color color, bool isCrit = false)
     {
-        Vector3    spawnPos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
-        Quaternion spawnRot = Quaternion.Euler(60f, 0f, 0f);
+        Vector3 spawnPos = hudPos != null ? hudPos.position : transform.position + Vector3.up * 2f;
 
         GameObject textObj = null;
 
@@ -419,7 +416,7 @@ public partial class CharacterStat : MonoBehaviour, IDamageable
 
         if (textObj == null) return;
 
-        textObj.transform.SetPositionAndRotation(spawnPos, spawnRot);
+        DamageTextPlacer.Place(textObj.transform, spawnPos);
         textObj.GetComponent<DamageText>()?.Setup(damage, color, showMinus: true, isCrit: isCrit);
     }
 
